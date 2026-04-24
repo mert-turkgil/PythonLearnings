@@ -1,0 +1,59 @@
+import random
+
+# Global değişkenler
+EASY_LEVEL_TURNS = 25
+HARD_LEVEL_TURNS = 5
+
+def set_difficulty():
+    """Zorluk seviyesine göre can sayısını belirler."""
+    level = input("Zorluk seçin: 'kolay' (25 can) veya 'zor' (5 can): ").lower()
+    if level == "kolay":
+        return EASY_LEVEL_TURNS
+    else:
+        return HARD_LEVEL_TURNS
+
+def check_answer(guess, answer, turns):
+    """Tahmini kontrol eder ve kalan canı döndürür."""
+    if guess > answer:
+        print("Çok yüksek! ↓")
+        return turns - 1
+    elif guess < answer:
+        print("Çok düşük! ↑")
+        return turns - 1
+    else:
+        print(f"Tebrikler! Doğru cevap: {answer} 🎉")
+        return 0 # Oyunun bitmesi için canı sıfırlıyoruz
+
+def game():
+    print("Sayı Tahmin Oyununa Hoşgeldin!")
+    print("1 ile 100 arasında bir sayı tuttum.")
+    
+    # Bilgisayarın tuttuğu sayı
+    answer = random.randint(1, 100)
+    
+    # Local değişken 'turns', fonksiyon dışındaki global değişkenlerden beslenir
+    turns = set_difficulty()
+    
+    guess = 0
+    while guess != answer:
+        print(f"{turns} hakkınız kaldı.")
+        
+        # Kullanıcıdan tahmin al
+        try:
+            guess = int(input("Tahmin yapın: "))
+        except ValueError:
+            print("Lütfen bir sayı girin!")
+            continue
+
+        # Can miktarını localde güncelle (Update turns)
+        turns = check_answer(guess, answer, turns)
+
+        if turns == 0 and guess != answer:
+            print("Haklarınız bitti. Kaybettiniz! 💀")
+            print(f"Doğru cevap şuydu: {answer}")
+            return
+        elif guess != answer:
+            print("Tekrar deneyin.")
+
+# Oyunu başlat
+game()
